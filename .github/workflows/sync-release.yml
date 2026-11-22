@@ -1,0 +1,95 @@
+name: Sync Release to index.json
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Parse tag
+        id: parse
+        shell: bash
+        run: |
+          TAG=${{ github.event.release.tag_name }}
+          APP_ID=$(echo "$TAG" | cut -d'-' -f1)
+          VERSION_RAW=$(echo "$TAG" | cut -d'-' -f2)
+          if [[ "$APP_ID" != "AudioSlicer" && "$APP_ID" != "gpxVideoEditor" ]]; then
+            echo "skip=1" >> $GITHUB_OUTPUT
+            exit 0
+          fi
+          echo "skip=0" >> $GITHUB_OUTPUT
+          echo "app=$APP_ID" >> $GITHUB_OUTPUT
+          echo "version=${VERSION_RAW#v}" >> $GITHUB_OUTPUT
+          if [[ "$APP_ID" == "AudioSlicer" ]]; then
+            echo "assetName=AudioSlicer-${VERSION_RAW#v}-win64.msix" >> $GITHUB_OUTPUT
+          else
+            echo "assetName=${APP_ID}-Setup.exe" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Skip if unknown app
+        if: steps.parse.outputs.skip == '1'
+        run: echo "Unrecognized app tag, skip"
+
+      - name: Download installer asset & compute SHA256
+        id: hash
+        if: steps.parse.outputs.skip == '0'
+        shell: bash
+        run: |
+          ASSET_URL=""
+          for asset in $(jq -r '.release.assets[].browser_download_url' $GITHUB_EVENT_PATH); do
+            if [[ "$asset" == *"${{ steps.parse.outputs.assetName }}" ]]; then
+              ASSET_URL="$asset"
+              break
+            fi
+          done
+          if [ -z "$ASSET_URL" ]; then
+            echo "Missing asset ${{ steps.parse.outputs.assetName }}"
+            exit 1
+          fi
+          curl -L -o "${{ steps.parse.outputs.assetName }}" "$ASSET_URL"
+          SHA=$(sha256sum "${{ steps.parse.outputs.assetName }}" | awk '{print $1}')
+          echo "sha256=$SHA" >> $GITHUB_OUTPUT
+          echo "dlUrl=$ASSET_URL" >> $GITHUB_OUTPUT
+
+      - name: Update index.json
+        if: steps.parse.outputs.skip == '0'
+        shell: bash
+        run: |
+          APP=${{ steps.parse.outputs.app }}
+          VER=${{ steps.parse.outputs.version }}
+          SHA=${{ steps.hash.outputs.sha256 }}
+          DL=${{ steps.hash.outputs.dlUrl }}
+          TODAY=$(date +%Y-%m-%d)
+          CURRENT_VER=$(jq -r --arg app "$APP" '.apps[] | select(.id == $app) | .version' index.json)
+          CURRENT_SHA=$(jq -r --arg app "$APP" '.apps[] | select(.id == $app) | .sha256' index.json)
+          if [ "$CURRENT_VER" = "$VER" ] && [ "$CURRENT_SHA" = "$SHA" ]; then
+            echo "index.json already up to date for $APP $VER"
+            exit 0
+          fi
+          jq --arg app "$APP" \
+             --arg ver "$VER" \
+             --arg sha "$SHA" \
+             --arg dl "$DL" \
+             --arg date "$TODAY" \
+             '.apps |= map(if .id == $app then (.version=$ver | .sha256=$sha | .downloadUrl=$dl | .publishDate=$date) else . end)' \
+             index.json > index.tmp && mv index.tmp index.json
+
+      - name: Commit & Push
+        if: steps.parse.outputs.skip == '0'
+        run: |
+          if git diff --quiet -- index.json; then
+            echo "No manifest change to commit"
+            exit 0
+          fi
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.json
+          git commit -m "chore: update ${{ steps.parse.outputs.app }} ${{ steps.parse.outputs.version }}"
+          git push

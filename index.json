@@ -1,0 +1,20 @@
+{
+  "apps": [
+    {
+      "id": "AudioSlicer",
+      "version": "1.0.0",
+      "downloadUrl": "https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.0/AudioSlicer-1.0.0-win64.msix",
+      "sha256": "",
+      "changelog": "https://raw.githubusercontent.com/jjguoxh/app-dist/main/AudioSlicer/changelog.md",
+      "publishDate": "2026-11-20"
+    },
+    {
+      "id": "gpxVideoEditor",
+      "version": "1.0.0",
+      "downloadUrl": "https://github.com/jjguoxh/app-dist/releases/latest/download/gpxVideoEditor-Setup.exe",
+      "sha256": "",
+      "changelog": "https://raw.githubusercontent.com/jjguoxh/app-dist/main/gpxVideoEditor/changelog.md",
+      "publishDate": "2026-11-20"
+    }
+  ]
+}
