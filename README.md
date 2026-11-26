@@ -6,21 +6,39 @@ Source repositories:
 - AudioSlicer: https://github.com/jjguoxh/AudioSlicer
 
 ## Downloads
-All installers are published as GitHub Release assets.
+All installers are published as GitHub Release assets under their respective tags.
 
-### AudioSlicer
-- Latest Release: [AudioSlicer releases](https://github.com/jjguoxh/app-dist/releases?q=AudioSlicer)
-- Installer: `AudioSlicer-<version>-win64.msix`
-- Certificate: `AudioSlicer-<version>-win64.cer`
-- Documentation: `Windows-Certificate-Import-Guide.pdf`, `Windows证书导入指南.pdf`
+### AudioSlicer — v1.0.0
+**Release page**: [AudioSlicer-v1.0.0](https://github.com/jjguoxh/app-dist/releases/tag/AudioSlicer-v1.0.0)
+
+| Asset | Direct Link |
+|-------|-------------|
+| Installer | [AudioSlicer-1.0.0-win64.msix](https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.0/AudioSlicer-1.0.0-win64.msix) |
+| Certificate | [AudioSlicer-1.0.0-win64.cer](https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.0/AudioSlicer-1.0.0-win64.cer) |
+| Install Guide (EN) | [Windows-Certificate-Import-Guide.pdf](https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.0/Windows-Certificate-Import-Guide.pdf) |
+| Install Guide (CN) | [Windows.pdf](https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.0/Windows.pdf) |
+
 - Changelog: [AudioSlicer/changelog.md](./AudioSlicer/changelog.md)
 
 > Install order: import the `.cer` into **Trusted Root Certification Authorities**
 > (see the certificate guide PDF), then open the `.msix` installer.
 
-### gpxVideoEditor
-- Latest Release: [gpxVideoEditor-Setup.exe](https://github.com/jjguoxh/app-dist/releases/latest/download/gpxVideoEditor-Setup.exe)
+---
+
+### gpxVideoEditor — v1.0.5
+**Release page**: [gpxVideoEditor-v1.0.5](https://github.com/jjguoxh/app-dist/releases/tag/gpxVideoEditor-v1.0.5)
+
+| Asset | Direct Link |
+|-------|-------------|
+| Installer | [GPXVideoEditor-1.0.5-win64.msix](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.5/GPXVideoEditor-1.0.5-win64.msix) |
+| Certificate | [GPXVideoEditor.cer](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.5/GPXVideoEditor.cer) |
+| Appx Manifest | [manifest.json](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.5/manifest.json) |
+| Manifest Signature | [manifest.json.sig](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.5/manifest.json.sig) |
+| Install Guide | [Windows-Certificate-Import-Guide.md](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.5/Windows-Certificate-Import-Guide.md) |
+
 - Changelog: [gpxVideoEditor/changelog.md](./gpxVideoEditor/changelog.md)
+
+---
 
 ## Auto Update
 The apps fetch update manifest from GitHub Pages:
