@@ -4,17 +4,17 @@
       "id": "AudioSlicer",
       "version": "1.0.0",
       "downloadUrl": "https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.0/AudioSlicer-1.0.0-win64.msix",
-      "sha256": "",
+      "sha256": "3b33500762e2ce85f7e043c848e2acda26cf5dd941d163f41324231c28d6a0a6",
       "changelog": "https://raw.githubusercontent.com/jjguoxh/app-dist/main/AudioSlicer/changelog.md",
       "publishDate": "2026-11-20"
     },
     {
       "id": "gpxVideoEditor",
-      "version": "1.0.0",
-      "downloadUrl": "https://github.com/jjguoxh/app-dist/releases/latest/download/gpxVideoEditor-Setup.exe",
-      "sha256": "",
+      "version": "1.0.5",
+      "downloadUrl": "https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.5/GPXVideoEditor-1.0.5-win64.msix",
+      "sha256": "9c6a4655abd971e8f6e980e592ad94f3c254db47cb9e41bbe9406d9258dd278c",
       "changelog": "https://raw.githubusercontent.com/jjguoxh/app-dist/main/gpxVideoEditor/changelog.md",
-      "publishDate": "2026-11-20"
+      "publishDate": "2026-11-22"
     }
   ]
 }
