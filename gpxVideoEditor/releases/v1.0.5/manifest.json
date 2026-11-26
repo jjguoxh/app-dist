@@ -1,0 +1,1 @@
+{"schema_version":1,"artifact_type":"binary-integrity-manifest","product":"gpxVideoEditor","application_version":"1.0.5","build":"release","key_id":"integrity-2026-01","binaries":{"GPXVideoEditor.exe":{"sha256":"f235506eee226cd65770dd874bca412b64c514ffec6697e1471263c9e0b8ed5c"},"LicenseCore.dll":{"sha256":"e4940d2299c6f1a2ea39ba308d95939e99ca62b8c594f720662b9aa72273e5f5"}}}
