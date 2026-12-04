@@ -1,10 +1,6 @@
 # app-dist
 Binary distribution repository for my Windows applications: gpxVideoEditor & AudioSlicer
 
-Source repositories:
-- gpxVideoEditor: https://github.com/jjguoxh/gpxVideoEditor
-- AudioSlicer: https://github.com/jjguoxh/AudioSlicer
-
 ## Downloads
 All installers are published as GitHub Release assets under their respective tags.
 
