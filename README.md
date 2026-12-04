@@ -4,15 +4,15 @@ Binary distribution repository for my Windows applications: gpxVideoEditor & Aud
 ## Downloads
 All installers are published as GitHub Release assets under their respective tags.
 
-### AudioSlicer — v1.0.0
-**Release page**: [AudioSlicer-v1.0.0](https://github.com/jjguoxh/app-dist/releases/tag/AudioSlicer-v1.0.0)
+### AudioSlicer — v1.0.3
+**Release page**: [AudioSlicer-v1.0.3](https://github.com/jjguoxh/app-dist/releases/tag/AudioSlicer-v1.0.3)
 
 | Asset | Direct Link |
 |-------|-------------|
-| Installer | [AudioSlicer-1.0.0-win64.msix](https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.0/AudioSlicer-1.0.0-win64.msix) |
-| Certificate | [AudioSlicer-1.0.0-win64.cer](https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.0/AudioSlicer-1.0.0-win64.cer) |
-| Install Guide (EN) | [Windows-Certificate-Import-Guide.pdf](https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.0/Windows-Certificate-Import-Guide.pdf) |
-| Install Guide (CN) | [Windows.pdf](https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.0/Windows.pdf) |
+| Installer | [AudioSlicer-1.0.3-win64.msix](https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.3/AudioSlicer-1.0.3-win64.msix) |
+| Certificate | [AudioSlicer-1.0.3-win64.cer](https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.3/AudioSlicer-1.0.3-win64.cer) |
+| Install Guide (EN) | [Windows-Certificate-Import-Guide.pdf](https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.3/Windows-Certificate-Import-Guide.pdf) |
+| Install Guide (CN) | [Windows证书导入指南.pdf](https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.3/Windows证书导入指南.pdf) |
 
 - Changelog: [AudioSlicer/changelog.md](./AudioSlicer/changelog.md)
 
