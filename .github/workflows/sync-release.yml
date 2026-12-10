@@ -18,42 +18,35 @@ jobs:
         shell: bash
         run: |
           TAG="${{ github.event.release.tag_name }}"
-          # Use regex to parse: <AppId>-v<semver>[-suffix]
           if [[ "$TAG" =~ ^([a-zA-Z][a-zA-Z0-9]*)+-v([0-9]+\.[0-9]+\.[0-9]+)(-.+)?$ ]]; then
             APP_ID="${BASH_REMATCH[1]}"
             VERSION="${BASH_REMATCH[2]}"
           else
             echo "skip=1" >> $GITHUB_OUTPUT
-            echo "reason=tag '$TAG' does not match '<AppId>-v<semver>' pattern" >> $GITHUB_OUTPUT
+            echo "reason=tag does not match AppId-v semver pattern" >> $GITHUB_OUTPUT
             exit 0
           fi
           if [[ "$APP_ID" != "AudioSlicer" && "$APP_ID" != "gpxVideoEditor" ]]; then
             echo "skip=1" >> $GITHUB_OUTPUT
-            echo "reason=unknown app '$APP_ID'" >> $GITHUB_OUTPUT
+            echo "reason=unknown app" >> $GITHUB_OUTPUT
             exit 0
           fi
           echo "skip=0" >> $GITHUB_OUTPUT
           echo "app=$APP_ID" >> $GITHUB_OUTPUT
           echo "version=$VERSION" >> $GITHUB_OUTPUT
-          # Asset name pattern per app
           if [[ "$APP_ID" == "AudioSlicer" ]]; then
             echo "assetName=AudioSlicer-${VERSION}-win64.msix" >> $GITHUB_OUTPUT
           elif [[ "$APP_ID" == "gpxVideoEditor" ]]; then
             echo "assetName=GPXVideoEditor-${VERSION}-win64.msix" >> $GITHUB_OUTPUT
           fi
 
-      - name: Skip if unknown app
-        if: steps.parse.outputs.skip == '1'
-        run: echo "Skipping: ${{ steps.parse.outputs.reason }}"
-
-      - name: Find & hash installer asset
+      - name: Find and hash installer asset
         id: hash
         if: steps.parse.outputs.skip == '0'
         shell: bash
         run: |
           ASSET_NAME="${{ steps.parse.outputs.assetName }}"
           ASSET_URL=""
-          # Search assets by exact name match first, then partial
           ASSETS=$(jq -c '.release.assets[]' $GITHUB_EVENT_PATH)
           for asset in $ASSETS; do
             NAME=$(echo "$asset" | jq -r '.name')
@@ -64,11 +57,10 @@ jobs:
             fi
           done
           if [ -z "$ASSET_URL" ]; then
-            echo "Missing asset '$ASSET_NAME'. Available assets:"
+            echo "Missing asset $ASSET_NAME"
             jq -r '.release.assets[].name' $GITHUB_EVENT_PATH
             exit 1
           fi
-          echo "Downloading $ASSET_URL"
           curl -fsSL -o "$ASSET_NAME" "$ASSET_URL"
           SHA=$(sha256sum "$ASSET_NAME" | awk '{print $1}')
           echo "sha256=$SHA" >> $GITHUB_OUTPUT
@@ -83,14 +75,12 @@ jobs:
           SHA="${{ steps.hash.outputs.sha256 }}"
           DL="${{ steps.hash.outputs.dlUrl }}"
           TODAY=$(date +%Y-%m-%d)
-          # Check if current entry already matches (version + sha)
           CURRENT_VER=$(jq -r --arg app "$APP" '.apps[] | select(.id == $app) | .version' index.json)
           CURRENT_SHA=$(jq -r --arg app "$APP" '.apps[] | select(.id == $app) | .sha256' index.json)
           if [[ "$CURRENT_VER" == "$VER" && -n "$CURRENT_SHA" && "$CURRENT_SHA" == "$SHA" ]]; then
             echo "index.json already up to date for $APP $VER"
             exit 0
           fi
-          # Update existing entry or append new one
           EXISTS=$(jq -r --arg app "$APP" '[.apps[] | select(.id == $app)] | length' index.json)
           if [ "$EXISTS" -eq 1 ]; then
             jq --arg app "$APP" \
@@ -110,7 +100,7 @@ jobs:
                index.json > index.tmp && mv index.tmp index.json
           fi
 
-      - name: Commit & Push
+      - name: Commit and push
         if: steps.parse.outputs.skip == '0'
         run: |
           if git diff --quiet -- index.json; then
