@@ -1,5 +1,5 @@
 # app-dist
-Binary distribution repository for my Windows applications: gpxVideoEditor & AudioSlicer
+Binary distribution repository for my Windows applications: gpxVideoEditor, AudioSlicer & pdfReader
 
 ## Downloads
 All installers are published as GitHub Release assets under their respective tags.
@@ -21,18 +21,29 @@ All installers are published as GitHub Release assets under their respective tag
 
 ---
 
-### gpxVideoEditor — v1.0.5
-**Release page**: [gpxVideoEditor-v1.0.5](https://github.com/jjguoxh/app-dist/releases/tag/gpxVideoEditor-v1.0.5)
+### gpxVideoEditor — v1.0.8
+**Release page**: [gpxVideoEditor-v1.0.8](https://github.com/jjguoxh/app-dist/releases/tag/gpxVideoEditor-v1.0.8)
 
 | Asset | Direct Link |
 |-------|-------------|
-| Installer | [GPXVideoEditor-1.0.5-win64.msix](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.5/GPXVideoEditor-1.0.5-win64.msix) |
-| Certificate | [GPXVideoEditor.cer](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.5/GPXVideoEditor.cer) |
-| Appx Manifest | [manifest.json](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.5/manifest.json) |
-| Manifest Signature | [manifest.json.sig](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.5/manifest.json.sig) |
-| Install Guide | [Windows-Certificate-Import-Guide.md](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.5/Windows-Certificate-Import-Guide.md) |
+| Installer | [GPXVideoEditor-1.0.8-win64.msix](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.8/GPXVideoEditor-1.0.8-win64.msix) |
+| Certificate | [GPXVideoEditor.cer](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.8/GPXVideoEditor.cer) |
+| Appx Manifest | [manifest.json](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.8/manifest.json) |
+| Manifest Signature | [manifest.json.sig](https://github.com/jjguoxh/app-dist/releases/download/gpxVideoEditor-v1.0.8/manifest.json.sig) |
 
 - Changelog: [gpxVideoEditor/changelog.md](./gpxVideoEditor/changelog.md)
+
+---
+
+### pdfReader — v1.0.1
+**Release page**: [pdfReader-v1.0.1](https://github.com/jjguoxh/app-dist/releases/tag/pdfReader-v1.0.1)
+
+| Asset | Direct Link |
+|-------|-------------|
+| Installer | [PdfReader-1.0.1-x64.msix](https://github.com/jjguoxh/app-dist/releases/download/pdfReader-v1.0.1/PdfReader-1.0.1-x64.msix) |
+| Certificate | [PdfReader.cer](https://github.com/jjguoxh/app-dist/releases/download/pdfReader-v1.0.1/PdfReader.cer) |
+
+- Changelog: [pdfReader/changelog.md](./pdfReader/changelog.md)
 
 ---
 

@@ -26,7 +26,7 @@ jobs:
             echo "reason=tag does not match AppId-v semver pattern" >> $GITHUB_OUTPUT
             exit 0
           fi
-          if [[ "$APP_ID" != "AudioSlicer" && "$APP_ID" != "gpxVideoEditor" ]]; then
+          if [[ "$APP_ID" != "AudioSlicer" && "$APP_ID" != "gpxVideoEditor" && "$APP_ID" != "pdfReader" ]]; then
             echo "skip=1" >> $GITHUB_OUTPUT
             echo "reason=unknown app" >> $GITHUB_OUTPUT
             exit 0
@@ -34,11 +34,11 @@ jobs:
           echo "skip=0" >> $GITHUB_OUTPUT
           echo "app=$APP_ID" >> $GITHUB_OUTPUT
           echo "version=$VERSION" >> $GITHUB_OUTPUT
-          if [[ "$APP_ID" == "AudioSlicer" ]]; then
-            echo "assetName=AudioSlicer-${VERSION}-win64.msix" >> $GITHUB_OUTPUT
-          elif [[ "$APP_ID" == "gpxVideoEditor" ]]; then
-            echo "assetName=GPXVideoEditor-${VERSION}-win64.msix" >> $GITHUB_OUTPUT
-          fi
+          case "$APP_ID" in
+            AudioSlicer)      echo "assetName=AudioSlicer-${VERSION}-win64.msix" >> $GITHUB_OUTPUT ;;
+            gpxVideoEditor)   echo "assetName=GPXVideoEditor-${VERSION}-win64.msix" >> $GITHUB_OUTPUT ;;
+            pdfReader)        echo "assetName=PdfReader-${VERSION}-x64.msix" >> $GITHUB_OUTPUT ;;
+          esac
 
       - name: Find and hash installer asset
         id: hash
