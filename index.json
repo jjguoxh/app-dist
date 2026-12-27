@@ -3,7 +3,7 @@
     {
       "id": "AudioSlicer",
       "version": "1.0.5",
-      "downloadUrl": "https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.5/AudioSlicer-1.0.5-win64.msix",
+      "downloadUrl": "https://github.com/jjguoxh/app-dist/releases/download/AudioSlicer-v1.0.5-rebuild/AudioSlicer-1.0.5-win64.msix",
       "sha256": "bae98f18a28c795ea6ad0ed2e992c6ee159ba6dabe1b780d2dda69720bdfbaa4",
       "changelog": "https://raw.githubusercontent.com/jjguoxh/app-dist/main/AudioSlicer/changelog.md",
       "publishDate": "2026-12-27"
